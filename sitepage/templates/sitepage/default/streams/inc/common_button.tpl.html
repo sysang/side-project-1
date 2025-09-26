@@ -1,0 +1,59 @@
+{% load wagtailcore_tags %}
+{% load wagtailadmin_tags %}
+
+{% with alt_url=overridden_url %}
+{% if self.text %}
+    {% if self.url or alt_url %}
+        <a  class="btn btn-success mb-2 me-2 {% if self.css_class %}{{ self.css_class }}{% endif %}"
+            style="{% if self.rounded_corner %}border-radius:{{ self.rounded_corner }}{% endif %}"
+            href="{% if alt_url %}{{ alt_url }}{% else %}{{ self.url }}{% endif %}" rel="nofollow">
+            <span class="px-md-3 px-2 py-1 d-inline-block">
+                {% if self.remark %}
+                    <span class="text fs-5 fw-bolder d-md-inline-block d-none">
+                        {{ self.text}}
+                    </span>
+                    <span class="text fs-6 fw-bolder d-md-none d-inline-block">
+                        {{ self.text}}
+                    </span>
+                    </br>
+                    <span class="small">{{ self.remark }}</span>
+                {% else %}
+                    <span class="fs-5 fw-bolder px-2 py-1 d-md-inline-block d-none">
+                        {{ self.text}}
+                    </span>
+                    <span class="fs-6 fw-bolderpx-2 py-1 d-md-none d-inline-block">
+                        {{ self.text}}
+                    </span>
+                {% endif %}
+            </span>
+        </a>
+    {% elif self.action_binding %}
+        <button class="btn btn-success mb-2 me-2 {% if self.css_class %}{{ self.css_class }}{% endif %}"
+            style="{% if self.rounded_corner %}border-radius:{{ self.rounded_corner }}{% endif %}"
+            on="{{ self.action_binding }}">
+            <span class="px-md-3 px-2 py-1 d-inline-block">
+                {% if self.remark %}
+                    <span class="text fs-5 fw-bolder d-md-inline-block d-none">
+                        {{ self.text}}
+                    </span>
+                    <span class="text fs-6 fw-bolder d-md-none d-inline-block">
+                        {{ self.text}}
+                    </span>
+                    </br>
+                    <span class="small">{{ self.remark }}</span>
+                {% else %}
+                    <span class="fs-5 fw-bolder px-2 py-1 d-md-inline-block d-none">
+                        {{ self.text}}
+                    </span>
+                    <span class="fs-6 fw-bolderpx-2 py-1 d-md-none d-inline-block">
+                        {{ self.text}}
+                    </span>
+                {% endif %}
+            </span>
+        </button>
+    {% endif %}
+    {% if self.additional_remark %}
+        <p class="small">{{ self.additional_remark }}</p>
+    {% endif %}
+{% endif %}
+{% endwith %}

@@ -1,0 +1,13 @@
+{% load wagtailcore_tags %}
+{% load bootstrap_icons %}
+
+<div class="py-1 d-flex flex-row">
+    {% if self.icon %}
+    <div class="icon pe-2">
+        {% bootstrap_icons self.icon %}
+    </div>
+    {% endif %}
+    <div class="txt">
+        <a class="text-decoration-none" href="{{ self.info.url }}">{{ self.info.text }}</a>
+    </div>
+</div>

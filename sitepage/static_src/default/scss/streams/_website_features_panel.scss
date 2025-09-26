@@ -1,0 +1,12 @@
+
+@mixin website_features_panel {
+  .feature{
+    opacity: 0.63;
+    transform: scale(0.89);
+  }
+  .paragraph {
+    min-height: 68px;
+  }
+
+}
+

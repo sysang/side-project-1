@@ -1,0 +1,35 @@
+@mixin intro_panel_w_lbtn_image_animation {
+  .content {
+    b {
+      font-weight: 700;
+      color: $primary-color;
+    }
+  }
+
+  .background-layer, .image img {
+    transition-property: all;
+    transition-delay: 0s;
+    transition-duration: 1s;
+    transition-timing-function: ease-in;
+  }
+
+  .image {
+    img {
+      opacity: 0.35;
+      transform: scale(0.67) rotate(1.2deg);
+    }
+  }
+
+  &:hover{
+    .image{
+      img {
+        transform: scale(0.9) rotate(0);
+        opacity: 1.0;
+        box-shadow: #CCC 0px 3px 12px;
+      }
+    }
+    .background-layer{
+      box-shadow: #CCC 0px -40px 52px -40px inset;
+    }
+  }
+}

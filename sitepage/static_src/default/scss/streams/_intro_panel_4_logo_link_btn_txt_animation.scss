@@ -1,0 +1,47 @@
+@mixin intro_panel_4_logo_link_btn_txt_animation {
+  min-height: 510px;
+
+  .title {
+    svg {
+      position: relative;
+      top: -23px;
+      left: -56px;
+      width: 59px;
+      height: 59px;
+      color: thistle;
+    }
+  }
+
+  .heading {
+    b {
+      font-weight: 700;
+      color: $primary-color;
+
+      position: relative;
+      letter-spacing: 3px;
+      overflow: hidden;
+      background: linear-gradient(90deg, $primary-color, $secondary-color, $primary-color);
+      background-repeat: no-repeat;
+      background-size: 80%;
+      animation: animate 5s linear infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: rgba(151, 151, 151, 0.2);
+    }
+  }
+
+  .iframe {
+    amp-iframe{
+      position: relative;
+      z-index: 3;
+    }
+  }
+}
+
+@keyframes animate {
+  0% {
+    background-position: -450%;
+  }
+  100% {
+    background-position: 450%;
+  }
+}

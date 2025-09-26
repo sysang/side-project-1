@@ -1,0 +1,38 @@
+@mixin introductory_panel_with_link_btn_style3 {
+  position: relative;
+
+  > .container{
+    display: flex;
+    height: 500px;
+    align-items: center;
+  }
+
+  .bg-img {
+    amp-img.abovemd {
+      position: relative;
+      left: 50%;
+      transform: translate(-50%, 0);
+    }
+
+    amp-img.belowmd {
+      right: auto;
+      animation: movingright 33s ease 5;
+    }
+  }
+
+  .content {
+    width: 100%;
+    b {
+      font-weight: 700;
+    }
+  }
+
+  @include media-breakpoint-down(sm){
+    > .container{
+      display: flex;
+      align-items: flex-end;
+      height: auto;
+      min-height: 513px;
+    }
+  }
+}

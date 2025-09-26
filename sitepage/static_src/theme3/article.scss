@@ -1,0 +1,81 @@
+@import "variables";
+@import "../default/main";
+
+@import "../bootstrap/scss/breadcrumb";
+
+.article-page {
+  background-color: #f5f5f5;
+
+  .content-section {
+    background-color: #FFFFFF;
+
+    .related-article {
+      height: 365px;
+      width: 33%;
+      overflow: hidden;
+
+      h3 {
+        height: 60px;
+        overflow-y: clip;
+        white-space: normal;
+      }
+    }
+
+    @include media-breakpoint-down(sm){
+      .related-article {
+        height: 307px;
+        width: 55%;
+
+        h4 {
+          height: auto;
+          white-space: normal;
+        }
+      }
+    }
+  }
+
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    grid-auto-rows: minmax(250px, auto);
+  }
+
+  .article {
+    a, p, span, small {
+      color: $text-regular-color;
+    }
+
+  }
+  .article-title {
+    height: 70px;
+    bottom: 0;
+    padding-bottom: 23px;
+    left: 0;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0.58);
+    overflow: hidden;
+    color: #260102;
+  }
+
+  .created-at{
+    color: #000;
+  }
+
+  .article-wrapper {
+    transition-property: all;
+    transition-delay: 0s;
+    transition-duration: 0.1s;
+    transition-timing-function: ease-in;
+  }
+
+  .article-wrapper:hover {
+    transform: scale(1.03);
+  }
+
+  @include media-breakpoint-down(sm){
+    .articles {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+}

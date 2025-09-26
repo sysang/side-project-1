@@ -1,0 +1,42 @@
+@mixin iframe_content_popup {
+  .lightbox {
+    position: relative;
+    top: 75px;
+    width: 67%;
+    margin: auto;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 23px;
+    right: 31px;
+
+    .nav-link {
+      color: #FFF;
+    }
+
+    svg {
+      width: 23px;
+      height: 23px;
+    }
+  }
+
+
+  @include media-breakpoint-down(sm) {
+    .lightbox{
+      width: 100%;
+      top: 0;
+      height: calc(100vh - 67px);
+    }
+
+    .close-btn {
+      position: static;
+      padding: 13px 0;
+      text-align: center;
+
+      .nav-link {
+        display: inline-block;
+      }
+    }
+  }
+}

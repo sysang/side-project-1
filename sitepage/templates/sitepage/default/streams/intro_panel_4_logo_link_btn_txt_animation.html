@@ -1,0 +1,115 @@
+{% load wagtailcore_tags %}
+{% load wagtailadmin_tags %}
+{% load wagtailimages_tags %}
+{% load mathfilters %}
+{% load bootstrap_icons %}
+{% load ConditionalClass %}
+{% load PageFullUrl %}
+{% load IframePolicy %}
+{% load static %}
+
+{% iframe_request_param 'register' as register %}
+
+{% if not register %}
+<section class="ip4llbtn position-relative {% conditional_class "background_color" %}">
+    <div class="container pt-2 z-index-lv1" style="color: {{ self.text_color }}">
+        <div class="d-flex justify-content-between p-2">
+            {% if self.logo %}
+            <a class="logo" href="/">
+                <amp-img
+                    src="{% image_url self.logo "width-300" %}"
+                    alt="{{ self.logo }}"
+                    width="{{ self.logo.width|div:self.logo.height|mul:120|floatformat:"3u" }}"
+                    height="120"
+                    layout="intrinsic">
+                </amp-img>
+            </a>
+            {% endif %}
+            {% if self.right_title %}
+            <div class="title pt-md-5 ps-md-0 pt-3 ps-3">
+                <h4 class="fw-bolder text-end"> {{ self.right_title }} </h4>
+                <span class="icon d-none d-md-block"> {% bootstrap_icons "stars"%} <span>
+            </div>
+            {% endif %}
+        </div>
+        <div class="heading py-md-4 py-3">
+            <h1 class="text-center display-1">{{ self.heading }} </h1>
+        </div>
+        {% if self.button_link %}
+        <div class="group">
+            <div class="col-md-8 offset-md-2 text-center px-md-5 highlight-background3"
+                {% if self.button_group_color %} style="background-color: {{ self.button_group_color }};" {% endif %}>
+                <div class="p-4">
+                    <h4 class="fw-bolder"> {{ self.lead }} </h4>
+                    <p > {{ self.paragraph }}</p>
+                    <div class="mt-4">
+                        {% iframe_request_action_url 'register' as overridden_url %}
+                        {% include_block self.button_link with overridden_url=overridden_url %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    {% if self.background_image %}
+    <div class="background-layer">
+        {% image self.background_image original as orig_img %}
+        <amp-img
+            media="(min-width: 768px)"
+            src="{{ orig_img.url }}"
+            width="{{ orig_img.width|floatformat:"3u"}}"
+            height="{{ orig_img.height|floatformat:"3u"}}"
+            layout="responsive">
+        </amp-img>
+        {% image self.background_image width-650 as sm_img %}
+        <amp-img
+            media="(max-width: 767px)"
+            src="{{ sm_img.url }}"
+            width="{{ sm_img.width|div:sm_img.height|mul:553|floatformat:"3u" }}"
+            height="553"
+            layout="fixed">
+        </amp-img>
+    </div>
+    {% endif %}
+    {% if self.background_color %}
+        <div class="background-layer"
+            style="background-color: {{self.background_color}}; opacity: {{self.background_opacity}};">
+        </div>
+    {% else %}
+    <div class="background-layer highlight-background2"></div>
+    {% endif %}
+    {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+</section>
+{% else %}
+<section class="ip4llbtn position-relative {% conditional_class "background_color" %}">
+    <div class="iframe">
+        <div class="container">
+            <amp-iframe
+                media="(min-width: 768px)"
+                width="16"
+                height="9"
+                sandbox="allow-scripts allow-same-origin"
+                layout="responsive"
+                frameborder="0"
+                src="{{ self.iframe_source }}"
+                >
+                <amp-img src="{% static "sitepage/images/placeholder.jpg" %}" layout="fill" placeholder>
+            </amp-iframe>
+        </div>
+        <amp-iframe
+            media="(max-width: 767px)"
+            width="3"
+            height="4"
+            sandbox="allow-scripts allow-same-origin"
+            layout="responsive"
+            frameborder="0"
+            src="{{ self.iframe_source }}"
+            >
+            <amp-img src="{% static "sitepage/images/placeholder.jpg" %}" layout="fill" placeholder>
+        </amp-iframe>
+        <div class="background-layer"
+            style="background-color: {{self.background_color}}; opacity: 0.88;">
+        </div>
+    </div>
+</section>
+{% endif %}

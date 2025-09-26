@@ -1,0 +1,28 @@
+{% load wagtailimages_tags %}
+{% load Utilities %}
+
+<div class="carousel px-md-3 py-md-1">
+    {% first_list_item self.carousel as first_slide %}
+    <amp-carousel
+        width="{{ first_slide.width }}"
+        height="{{ first_slide.height }}"
+        layout="responsive"
+        type="slides"
+        autoplay
+    >
+    {% for slide in self.carousel %}
+    <div class="image">
+        {% image slide width-650 as orig_img %}
+        {% image slide width-400 as sm_img %}
+        <amp-img
+            src="{{ orig_img.url }}"
+            srcset="{{ sm_img.url }} 414w, {{ orig_img.url}}"
+            alt="{{ orig_img.alt }}"
+            width="{{ orig_img.width}}"
+            height="{{ orig_img.height}}"
+            layout="responsive">
+        </amp-img>
+    </div>
+    {% endfor %}
+    </amp-carousel>
+</div>

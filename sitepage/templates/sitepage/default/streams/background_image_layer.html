@@ -1,0 +1,34 @@
+{% load wagtailadmin_tags %}
+{% load wagtailimages_tags %}
+{% load mathfilters %}
+
+<div class="background_image_layer"
+     style="position:fixed;top:0;right:0;left:0;bottom:0;z-index:-99999;display:block;overflow:hidden;background-color:#FFFDDD">
+  {% if self.image %}
+  <div class="d-none d-md-block"
+      style="position:absolute;left:0;right:0;height:auto;top:{{ self.vertical_shifted_distance }}px;">
+    {% image self.image original as orig_img %}
+    <amp-img
+        media="(min-width: 768px)"
+        src="{{ orig_img.url }}"
+        width="{{ orig_img.width|floatformat:"3u"}}"
+        height="{{ orig_img.height|floatformat:"3u"}}"
+        layout="responsive"
+    ></amp-img>
+  </div>
+  {% endif %}
+  {% if self.image %}
+  {% image self.image width-650 as sm_img %}
+  <div class="d-md-none d-block"
+       style="position:absolute;display:flex;left:0;bottom:0;
+       width:{{ sm_img.width|mul:667|div:sm_img.height|floatformat:"3u" }}px;
+       top:{{ self.vertical_shifted_distance }}px;
+       transform:translateX(-12.5%)">
+    <amp-img
+        media="(max-width: 767px)"
+        src="{{ sm_img.url }}"
+        layout="flex-item"
+    ></amp-img>
+  </div>
+  {% endif %}
+</div>

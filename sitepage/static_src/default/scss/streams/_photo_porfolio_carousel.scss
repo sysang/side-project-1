@@ -1,0 +1,30 @@
+@mixin photo_porfolio_carousel {
+  .heading h2 {
+    color: var(--primarycolor);
+    border-color: var(--primarycolor);
+  }
+
+  .frame:first-child {
+    transform: rotate(-3deg);
+  }
+
+  .frame:nth-child(2n + 1) {
+    transform: rotate(-1.5deg);
+  }
+
+  .frame:last-child {
+    transform: rotate(3.5deg);
+  }
+
+  .photo {
+    overflow: hidden;
+    max-height: 270px;
+  }
+
+  .desc {
+    max-height: 125px;
+    overflow: scroll;
+    opacity: 0.7;
+  }
+}
+

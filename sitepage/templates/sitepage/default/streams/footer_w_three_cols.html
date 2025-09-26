@@ -1,0 +1,68 @@
+{% load wagtailcore_tags %}
+{% load wagtailadmin_tags  %}
+{% load wagtailimages_tags %}
+{% load bootstrap_icons %}
+
+<footer class="footer_w_three_cols position-relative"
+        style="background-color:{{ self.primary_background_color }}">
+    <div class="container info p-md-5 py-4 d-flex justify-content-around flex-wrap" style="color: {{ self.secondary_text_color }};">
+        <div>
+            {% if self.left_column_heading %}
+            <div class="fs-3 fw-bolder my-3"> {{ self.left_column_heading }} </div>
+            {% endif %}
+            {% for blk in self.left_column %}
+            <div class="info-item">
+                {% include_block blk %}
+            </div>
+            {% endfor %}
+        </div>
+        <div>
+            {% if self.middle_column_heading %}
+            <div class="fs-3 fw-bold my-3"> {{ self.left_column_heading }} </div>
+            {% endif %}
+            {% for blk in self.middle_column %}
+            <div class="info-item" >
+                {% include_block blk %}
+            </div>
+            {% endfor %}
+        </div>
+        <div>
+            {% if self.right_column_heading %}
+            <div class="fs-3 fw-bold my-3"> {{ self.left_column_heading }} </div>
+            {% endif %}
+            {% for blk in self.right_column %}
+            <div class="info-item">
+                {% include_block blk %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div style="background-color:{{ self.secondary_background_color }};">
+        <div class="container" style="color: {{ self.secondary_text_color }};">
+            <div class="d-inline-block py-md-4 py-3"> {{ self.copyright }} </div>
+            <div class="d-inline-block py-md-4 pb-5 ms-md-5 px-md-5">
+                {% if self.facebook %}
+                <a class="social-acc d-inline-block text-decoration-none mx-2 py-3 px-4 rounded" href="{{ self.facebook }}" style="color: {{ self.secondary_text_color }};">
+                    {% bootstrap_icons "facebook" %}
+                </a>
+                {% endif %}
+                {% if self.instagram %}
+                <a class="social-acc d-inline-block text-decoration-none mx-2 py-3 px-4 rounded" href="{{ self.instagram }}" style="color: {{ self.secondary_text_color }};">
+                    {% bootstrap_icons "instagram" %}
+                </a>
+                {% endif %}
+                {% if self.linkedin %}
+                <a class="social-acc d-inline-block text-decoration-none mx-2 py-3 px-4 rounded" href="{{ self.linkedin }}" style="color: {{ self.secondary_text_color }};">
+                    {% bootstrap_icons "linkedin" %}
+                </a>
+                {% endif %}
+                {% if self.youtube %}
+                <a class="social-acc d-inline-block text-decoration-none mx-2 py-3 px-4 rounded" href="{{ self.youtube }}" style="color: {{ self.secondary_text_color }};">
+                    {% bootstrap_icons "youtube" %}
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+</footer>

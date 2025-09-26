@@ -1,0 +1,27 @@
+{% extends "sitepage/theme2/base.html" %}
+
+{% load wagtailcore_tags %}
+{% load wagtailschemaorg_tags %}
+{% load thematic_static %}
+
+{% block body_class %}subpage{% endblock %}
+
+{% block extra_css %}
+    <style amp-custom>{{ page.thematic_palette_to_css }}{% include './css/home.css' %}</style>
+{% endblock extra_css %}
+
+{% block extra_js %}
+    {% ld_for_site %}
+{% endblock %}
+
+{% block content %}
+    {% for structblk in page.rootpage.header %}
+        {% include_block structblk with is_preview=request.is_preview block_label=structblk.block.meta.label %}
+    {% endfor %}
+    {% for structblk in page.body %}
+        {% include_block structblk with is_preview=request.is_preview block_label=structblk.block.meta.label %}
+    {% endfor %}
+    {% for structblk in page.rootpage.footer %}
+        {% include_block structblk with is_preview=request.is_preview block_label=structblk.block.meta.label %}
+    {% endfor %}
+{% endblock content %}

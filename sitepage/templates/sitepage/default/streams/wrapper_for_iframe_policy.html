@@ -1,0 +1,8 @@
+{% load IframePolicy %}
+
+{% is_skipped_by_iframe as skipped %}
+
+{% if not skipped %}
+    {% block stream_block %}
+    {% endblock %}
+{% endif %}

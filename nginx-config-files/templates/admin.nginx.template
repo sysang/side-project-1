@@ -1,0 +1,55 @@
+#server {
+#    # use 'listen 80 deferred;' for Linux
+#    # use 'listen 80 accept_filter=httpready;' for FreeBSD
+#    listen 80 deferred;
+#    server_name admin.meetyourlead.one;
+#    
+#    proxy_read_timeout 600s;
+#    proxy_connect_timeout 75s;
+#
+#    location /KmYBqSeso0Upz0b5/ {
+#      proxy_set_header X-Real-IP $remote_addr;
+#      proxy_set_header X-Forwarded-For $remote_addr;
+#      proxy_set_header X-Forwarded-Proto $scheme;
+#      proxy_set_header Host $host;
+#      proxy_pass http://admin_server;
+#    }
+#}
+
+
+server {
+	listen 80;
+	server_name admin.meetyourlead.one www.admin.meetyourlead.one;
+
+	location / {
+		  return 301 https://admin.meetyourlead.one$request_uri;
+	}
+}
+
+server {
+	listen 443 ssl;
+	server_name admin.meetyourlead.one;
+
+	ssl_certificate         /etc/certs/admin-meetyourlead-one/fullchain.pem;
+	ssl_certificate_key     /etc/certs/admin-meetyourlead-one/privkey.pem;
+
+	ssl_protocols TLSv1.2 TLSv1.3;
+	ssl_ciphers 'TLS13+AESGCM+AES128:EECDH+AES128';
+	ssl_prefer_server_ciphers on;
+	ssl_session_cache shared:SSL:50m;
+	ssl_session_timeout 1d;
+	ssl_session_tickets off;
+	ssl_ecdh_curve X25519:sect571r1:secp521r1:secp384r1;
+
+	proxy_read_timeout 1200s;
+	proxy_connect_timeout 1200s;
+	proxy_send_timeout 1200s;
+
+	location / {
+		proxy_set_header X-Real-IP $remote_addr;
+		proxy_set_header X-Forwarded-For $remote_addr;
+		proxy_set_header X-Forwarded-Proto $scheme;
+		proxy_set_header Host $host;
+		proxy_pass http://admin_server;
+	}
+}

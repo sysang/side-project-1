@@ -1,0 +1,102 @@
+{% comment %}
+    Either the chosen or unchosen div will be shown, depending on the presence
+    of the 'blank' class on the container.
+
+    Any element with the 'action-choose' class will open the page chooser modal
+    when clicked.
+{% endcomment %}
+<div id="{{ attrs.id }}-chooser" class="chooser {% block chooser_class %}{{ widget.classname }}{% endblock %} {% if is_empty %}blank{% endif %}" {% if choose_modal_url %}data-choose-modal-url="{{ choose_modal_url }}"{% endif %}>
+    <div class="chosen vueApp">
+        {% block chosen_state_view %}
+            <textarea rows="3" readonly class="mb-1">${store.prompt_for_headline}</textarea>
+            <textarea rows="5" readonly >${store.prompt_for_body}</textarea>
+            <div class="d-flex justify-content-start" 
+                style="width: 600px; padding: 10px">
+                <div v-for="variable in store.variables" style="padding-right: 15px;" >
+                    <label v-bind:for="`${variable[0]}-field`" class="color-blue" style="font-size:smaller; font-style: italic"> 
+                        ${variable[0]}
+                    </label>
+                    <div class="field">
+                        <div class="field-content">
+                            <div class="input">
+                                <input type="text" class="form-control" 
+                                    :class="store.inputValidationClass"
+                                    v-bind:name="variable[0]" 
+                                    v-bind:id="`${variable[0]}-field`" 
+                                    v-model="variable[1]"
+                                    @change="onChangedVariables"
+                                    style="padding: 5px; width: 100%;" />
+                            </div>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+        {% endblock %}
+
+        <ul class="actions">
+            <li v-if="store.appliedContentLogId">
+                <button @click="onViewContent" 
+                    type="button" class="button button-small button-secondary">
+                    show chosen
+                </button>
+            </li>
+            <li>
+                <button @click="onShowGeneration" 
+                    type="button" class="button button-small button-primary">
+                    <span v-if="store.appliedContentLogId" >Re-Generate</span>
+                    <span v-else>Generate</span>
+                </button>
+            </li>
+            <li>
+                <button @click="onChoosePrompt" 
+                    type="button" class="button button-small button-secondary">
+                    Choose another prompt
+                </button>
+            </li>
+        </ul>
+        <vue-final-modal v-model="store.showModal">
+            <header class="p-3 my-0">
+                <h3> Content Generation </h3>
+            </header>
+            <div class="vfm__text p-5 bg-body-tertiary">
+                <div v-if="store.isRequestingGeneration" class="dots-1"></div>
+                <div v-else-if="store.generatingError">
+                    <div class="alert alert-danger" role="alert">
+                        ${store.generatingError}
+                    </div>
+                </div>
+                <div v-else> 
+                    <div v-for="article in store.generatedContent">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    ${article.headline}
+                                </h5>
+                                <p class="card-text">
+                                    ${article.body}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="px-5 py-3"> 
+                <button @click="onApplyContent" :disabled="!store.toApply" 
+                    type="button" class="button button-small button-primary">
+                    choose
+                </button>
+            </div>
+        </vue-final-modal>
+    </div>
+
+    <div class="unchosen">
+        <button type="button" 
+            class="button action-choose button-small button-secondary">
+            {{ widget.choose_one_text }}
+        </button>
+    </div>
+
+</div>
+
+{{ original_field_html }}
+

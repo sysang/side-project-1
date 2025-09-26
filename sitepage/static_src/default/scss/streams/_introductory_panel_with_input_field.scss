@@ -1,0 +1,44 @@
+@mixin introductory_panel_with_input_field {
+  position: relative;
+
+  > .container {
+    display: flex;
+    height: 500px;
+    align-items: center;
+  }
+
+  .bg-img {
+    amp-img.abovemd {
+      position: relative;
+      left: 50%;
+      transform: translate(-50%, 0);
+      transition-property: all;
+      transition-delay: 0s;
+      transition-duration: 0.8s;
+      transition-timing-function: ease-out;
+    }
+
+    amp-img.belowmd {
+      right: auto;
+      animation: movingright 33s ease 5;
+    }
+  }
+
+  .content {
+    position: relative;
+    width: 100%;
+    z-index: 3;
+    color: $text-bright-color;
+  }
+
+  .iframe {
+    amp-iframe{
+      position: relative;
+      z-index: 3;
+    }
+  }
+}
+
+.ipwif:hover .bg-img amp-img {
+    transform: scale(1.03) rotate(1deg);
+}

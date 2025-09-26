@@ -1,0 +1,62 @@
+{% extends "sitepage/default/streams/wrapper_for_iframe_policy.html" %}
+
+{% load wagtailcore_tags %}
+{% load wagtailimages_tags %}
+{% load IframePolicy %}
+{% load ConditionalClass  %}
+{% load mathfilters %}
+
+{% block stream_block %}
+    <section class="spao py-5 position-relative {% conditional_class "background_color" %}" id='website_features_panel'>
+        <div class="container py-3 z-index-lv1">
+            <div class="heading text-center ">
+                <h2 class="fs-1 fw-bolder mb-5">{{ self.heading }}</h2>
+            </div>
+            <div class="articles">
+                {% for article in self.articles %}
+                        <div class="article-wrapper px-md-3 pb-4">
+                            <div class="article position-relative rounded-3 overflow-hidden shadow-lg">
+                                <a class="article-photo d-block text-decoration-none" href="{{ article.full_url }}">
+                                    {% image article.image width-400 as img %}
+                                    <amp-img
+                                        src="{{ img.url }}"
+                                        alt="{{ img.alt }}"
+                                        width="{{ img.width}}"
+                                        height="{{ img.width|mul:0.667|floatformat:"3u" }}"
+                                        layout="responsive">
+                                    </amp-img>
+                                </a>
+                                <a class="text-decoration-none" href="{{ article.full_url }}">
+                                    <div class="article-title text-bolder position-absolute px-3 py-1" title="{{ article.title }}">
+                                        {{ article.title}}
+                                    </div>
+                                    <div class="created-at position-absolute bottom-0 end-0 pb-1 pe-3">
+                                        <small class="font-monospace">
+                                            {{ article.created_at|date:"d F Y"}}
+                                        </small>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                {% endfor %}
+            </div>
+            {% if self.link_url and self.link_text %}
+            <div class="py-2 text-center">
+                <a  class="btn btn-outline-secondary mb-2" href="{{ self.link_url }}">
+                    <span class="px-3 py-1 d-inline-block">
+                        <span class="fs-5 fw-bolder d-inline-block px-2 py-1">
+                            {{ self.link_text}}
+                        </span>
+                    </span>
+                </a>
+            </div>
+            {% endif %}
+        </div>
+        {% if self.background_color %}
+            <div class="background-layer"
+                style="background-color: {{self.background_color}}; opacity: {{self.background_opacity}};">
+            </div>
+        {% endif %}
+        {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+    </section>
+{% endblock stream_block %}

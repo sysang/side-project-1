@@ -1,0 +1,32 @@
+@mixin footer_w_three_cols {
+  .info-item {
+    margin: 5px;
+    min-width: 335px;
+
+    a {
+      color: unset;
+    }
+  }
+
+  .icon {
+    margin-bottom: 1px;
+
+    svg {
+      width: 17px;
+      height: 17px;
+    }
+  }
+
+  .txt {
+    line-height: 25px;
+  }
+
+  .social-acc {
+    background-color: $secondary-color;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}

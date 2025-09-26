@@ -1,0 +1,49 @@
+{% extends "sitepage/default/streams/wrapper_for_iframe_policy.html" %}
+
+{% load wagtailcore_tags %}
+{% load IframePolicy %}
+{% load ConditionalClass  %}
+
+{% block stream_block %}
+    <section class="wfp py-3 position-relative {% conditional_class "background_color" %}" id='website_features_panel'>
+        <amp-animation id="clockAnim" layout="nodisplay">
+            <script type="application/json">
+                {
+                "duration": "1s",
+                "fill": "both",
+                "direction": "normal",
+                "easing": "ease-in",
+                "animations": [
+                    {
+                        "selector": "#website-feature-list .feature",
+                        "keyframes": {
+                            "opacity": [0.63, 1],
+                            "transform": ["scale(0.89)", "scale(1)"]
+                        }
+                    }
+                ]
+                }
+            </script>
+        </amp-animation>
+        <div class="container py-3 z-index-lv1">
+            <div class="row" id="website-feature-list">
+                <amp-position-observer
+                    once
+                    intersection-ratios="0.5"
+                    on="enter:clockAnim.start"
+                    layout="nodisplay" >
+                </amp-position-observer>
+
+                {% for feature in self.features %}
+                    {% include_block feature %}
+                {% endfor %}
+            </div>
+        </div>
+        {% if self.background_color %}
+            <div class="background-layer"
+                style="background-color: {{self.background_color}}; opacity: {{self.background_opacity}};">
+            </div>
+        {% endif %}
+        {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+    </section>
+{% endblock stream_block %}

@@ -1,0 +1,14 @@
+{% load wagtailimages_tags %}
+
+<div class="image">
+  {% image self.image width-650 as orig_img %}
+  {% image self.image width-400 as sm_img %}
+  <amp-img
+    src="{{ orig_img.url }}"
+    srcset="{{ sm_img.url }} 414w, {{ orig_img.url}}"
+    alt="{{ orig_img.alt }}"
+    width="{{ orig_img.width}}"
+    height="{{ orig_img.height}}"
+    layout="responsive">
+  </amp-img>
+</div>

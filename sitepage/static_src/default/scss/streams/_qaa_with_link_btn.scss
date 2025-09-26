@@ -1,0 +1,18 @@
+@use 'medium_content_w_link_btn';
+
+@mixin qaa_with_link_btn {
+  .qa {
+    border-bottom: 1px solid $very-light-line-color;
+
+    @include medium_content_w_link_btn.improve-rich-text;
+  }
+
+  .question{
+    background-color: $regular-background;
+    border: none;
+  }
+  .answer {
+    background-color: $regular-background;
+  }
+}
+

@@ -1,0 +1,62 @@
+{% extends "sitepage/default/streams/wrapper_for_iframe_policy.html" %}
+
+{% load wagtailadmin_tags  %}
+{% load EvenOrOddOfElm  %}
+{% load ConditionalClass  %}
+{% load Utilities  %}
+
+
+{% block stream_block %}
+
+{% if self.image_size == 'one_third' %}
+    {% assign_variable "col-md-6 col-lg-4" as image_col_size %}
+    {% assign_variable "col-md-6 col-lg-8" as content_col_size %}
+{% elif self.image_size == 'two_third '%}
+    {% assign_variable "col-md-6 col-lg-7" as image_col_size %}
+    {% assign_variable "col-md-6 col-lg-5" as content_col_size %}
+{% else %}
+    {% assign_variable "col-md-6 col-lg-6" as image_col_size %}
+    {% assign_variable "col-md-6 col-lg-6" as content_col_size %}
+{% endif %}
+
+<article class="mcwlb position-relative {% conditional_class "background_color" %}"
+    id="medium_gpt_content">
+        {% for content in self.article %}
+        <div style="{% if forloop.counter|divisibleby:2 %} background-color: {{self.background_color}}; {% endif %}">
+            <div class="container z-index-lv1">
+                <div class="row py-5">
+                {% if forloop.counter0|divisibleby:2 %}
+                    <div class="{{ image_col_size }} d-md-none">
+                        <div class="ps-md-4">
+                            {% include "./inc/medium_gpt_content__image.html" with content=content %}
+                        </div>
+                    </div>
+                    <div class="{{ content_col_size }} ">
+                        <div class="pe-md-4">
+                            {% include "./inc/medium_gpt_content__content.html" with content=content %}
+                        </div>
+                    </div>
+                    <div class="{{ image_col_size}} d-none d-md-block">
+                        <div class="ps-md-4">
+                            {% include "./inc/medium_gpt_content__image.html" with content=content %}
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="{{ image_col_size }}">
+                        <div class="pe-md-4">
+                            {% include "./inc/medium_gpt_content__image.html" with content=content %}
+                        </div>
+                    </div>
+                    <div class="{{ content_col_size }}">
+                        <div class="ps-md-4">
+                            {% include "./inc/medium_gpt_content__content.html" with content=content %}
+                        </div>
+                    </div>
+                {% endif %}
+                </div>
+            </div>
+            </div>
+        {% endfor %}
+    {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+</article>
+{% endblock stream_block %}

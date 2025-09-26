@@ -1,0 +1,18 @@
+@mixin feature_panel_w_icons_and_link_btn {
+
+  .icon {
+    width: 7rem;
+    height: 7rem;
+    line-height: 6.5rem;
+    margin-right: auto;
+    margin-left: auto;
+    border: 0.2rem solid $text-regular-color;
+    border-radius: 3.5rem;
+
+    svg {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+
+}

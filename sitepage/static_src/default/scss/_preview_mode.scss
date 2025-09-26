@@ -1,0 +1,37 @@
+.preview_overlay {
+
+  .block_label {
+    display: None;
+    position: absolute;
+    bottom: 0;
+
+    left: 10px;
+    min-width: 150px;
+    max-width: 250px;
+    background-color: darkslategray;
+    color: yellow;
+    text-align: center;
+    border: 1px solid yellow;
+    border-radius: 6px;
+    padding: 10px;
+  }
+}
+
+.preview_overlay {
+  display: block;
+  position: absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  left: 0;
+  z-index: 99999;
+  background-color: transparent;
+}
+
+.preview_overlay:hover {
+  background-color: rgba(4, 158, 247, 0.35);
+
+  .block_label {
+    display: block;
+  }
+}

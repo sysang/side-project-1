@@ -1,0 +1,33 @@
+@mixin feature_list_w_icons {
+  position: relative;
+
+  .feature {
+    max-width: 17.3rem;
+    min-width: 16rem;
+    z-index:3;
+  }
+
+  .icon {
+    width: 3.2rem;
+    height: 3.2rem;
+    line-height: 3.2rem;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 1.6rem;
+    background-color: $primary-color;
+    color: $text-bright-color;
+
+    svg {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  @include media-breakpoint-down(sm){
+    .feature {
+      max-width: 10rem;
+      min-width: 9rem;
+    }
+  }
+
+}

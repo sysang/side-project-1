@@ -1,0 +1,7 @@
+@import "variables";
+@import "../default/main";
+
+@import './streams/customer_review_panel_txt_animation';
+.crpta {
+  @include customer_review_panel_txt_animation;
+}

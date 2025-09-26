@@ -1,0 +1,12 @@
+{% load wagtailcore_tags %}
+{% load wagtailadmin_tags  %}
+
+<div class="content" style="color: {{ self.text_color }}">
+    <header class="fs-2 mt-3 mt-md-0">{{ content.heading }}</header>
+    <div class="fs-5">{{ content.paragraph }}</div>
+    <div class="text-md-start text-center">
+        {% if self.button_link %}
+            {% include_block self.button_link %}
+        {% endif %}
+    </div>
+</div>

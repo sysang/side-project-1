@@ -1,0 +1,28 @@
+{% load wagtailimages_tags %}
+{% load bootstrap_icons %}
+{% load ConditionalClass  %}
+
+<section class="feature_list_w_icons {% conditional_class "background_color" %}">
+    <div class="container">
+        <div class="d-flex justify-content-center flex-wrap p-3">
+            {% for f in self.features %}
+            <div class="feature text-center p-2 mx-md-3">
+                <div class="icon">
+                    {% bootstrap_icons f.icon%}
+                </div>
+                <div class="mt-md-3">
+                    <span style="color: {{ self.text_color }}">
+                        {{ f.title }}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% if self.background_color %}
+    <div class="background-layer"
+        style="background-color:{{ self.background_color }};opacity:{{ self.background_opacity }}">
+    </div>
+    {% endif %}
+    {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+</section>

@@ -1,0 +1,31 @@
+{% extends "wagtailadmin/base.html" %}
+{% load i18n %}
+{% block titletag %}Materials{% endblock %}
+{% block extra_js %}
+    {{ block.super }}
+    <script>
+        window.headerSearch = {
+            url: "{% url 'materials:index' %}",
+            termInput: "#id_q",
+            targetOutput: "#document-results"
+        }
+    </script>
+{% endblock %}
+
+{% block content %}
+    {% trans "Materials" as doc_str %}
+
+    {% if user_can_add %}
+        {% trans "Add a material" as add_doc_str %}
+        {% url "materials:add_multiple" as add_link %}
+        {% include "wagtailadmin/shared/header.html" with title=doc_str action_url=add_link icon="doc-full" action_text=add_doc_str search_url="materials:index" %}
+    {% else %}
+        {% include "wagtailadmin/shared/header.html" with title=doc_str icon="doc-full" search_url="materials:index" %}
+    {% endif %}
+
+    <div class="nice-padding">
+        <div id="document-results" class="documents">
+            {% include "documents/results.html" %}
+        </div>
+    </div>
+{% endblock %}

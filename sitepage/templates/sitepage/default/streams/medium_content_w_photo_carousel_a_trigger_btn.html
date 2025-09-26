@@ -1,0 +1,45 @@
+{% extends "sitepage/default/streams/wrapper_for_iframe_policy.html" %}
+
+{% load wagtailadmin_tags  %}
+{% load EvenOrOddOfElm  %}
+{% load ConditionalClass  %}
+
+{% block stream_block %}
+<article class="mcwlb {% conditional_class "background_color" %} {% even_or_odd_of_elm self.heading "medium_content_w_link_btn" self.of_series %}"
+    id="medium_content_w_link_btn">
+    <div class="container z-index-lv1">
+        {% if self.carousel %}
+            <div class="row pt-5 pb-5">
+            {% if self.carousel_position == 'right' %}
+                <div class="col-md-6 col-lg-5 ps-md-3 d-md-none">
+                {% include "./inc/medium_content_w_photo_carousel_a_trigger_btn__carousel.html" %}
+                </div>
+                <div class="col-md-6 col-lg-7 pe-md-3">
+                {% include "./inc/medium_content_w_photo_carousel_a_trigger_btn__content.html" %}
+                </div>
+                <div class="col-md-6 col-lg-5 ps-md-3 d-none d-md-block">
+                {% include "./inc/medium_content_w_photo_carousel_a_trigger_btn__carousel.html" %}
+                </div>
+            {% else %}
+                <div class="col-md-6 col-lg-5 pe-md-3">
+                {% include "./inc/medium_content_w_photo_carousel_a_trigger_btn__carousel.html" %}
+                </div>
+                <div class="col-md-6 col-lg-7 ps-md-3">
+                {% include "./inc/medium_content_w_photo_carousel_a_trigger_btn__content.html" %}
+                </div>
+            {% endif %}
+            </div>
+        {% else %}
+            <div class="p-md-5 pt-5 pb-3">
+                {% include "./inc/medium_content_w_photo_carousel_a_trigger_btn__content.html" %}
+            </div>
+        {% endif %}
+    </div>
+    <div class="background-layer"
+         {% if self.background_color %}
+         style="background-color:{{ self.background_color }};opacity:{{ self.background_opacity }}"
+         {% endif %} >
+    </div>
+    {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+</article>
+{% endblock stream_block %}

@@ -1,0 +1,12 @@
+{% load bootstrap_icons %}
+
+<div class="py-1 d-flex flex-row">
+    {% if self.icon %}
+    <div class="icon pe-2">
+        {% bootstrap_icons self.icon %}
+    </div>
+    {% endif %}
+    <div class="txt">
+        <span class="d-inline-block"> {{ self.info }} </span>
+    </div>
+</div>

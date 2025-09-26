@@ -1,0 +1,25 @@
+{% extends "sitepage/default/streams/wrapper_for_iframe_policy.html" %}
+
+{% load wagtailcore_tags %}
+{% load IframePolicy %}
+{% load ConditionalClass  %}
+
+{% block stream_block %}
+    <section class="ppcl position-relative {% conditional_class "background_color" %}" id='landmark_record_bar'>
+        <div class="container py-3 z-index-lv1">
+            <div class="d-flex flex-md-row flex-column justify-content-between">
+                {% for record in self.records %}
+                    <div class="slide">
+                        {% include_block record %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% if self.background_color %}
+            <div class="background-layer"
+                style="background-color: {{self.background_color}}; opacity: {{self.background_opacity}};">
+            </div>
+        {% endif %}
+        {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+    </section>
+{% endblock stream_block %}

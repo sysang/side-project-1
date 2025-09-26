@@ -1,0 +1,52 @@
+{% extends "sitepage/default/streams/wrapper_for_iframe_policy.html" %}
+
+{% load wagtailcore_tags %}
+{% load wagtailadmin_tags  %}
+{% load wagtailimages_tags %}
+{% load EvenOrOddOfElm  %}
+{% load ConditionalClass  %}
+
+{% block stream_block %}
+<section class="mcwaialb {% conditional_class "background_color" %}">
+    <div class="container">
+        <div class="row py-5">
+            <div class="left-image col-md-3">
+                {% image self.left_image width-400 as left_image %}
+                <amp-img
+                    src="{{ left_image.url }}"
+                    alt="{{ left_image.alt }}"
+                    height="{{ left_image.height}}"
+                    width="{{ left_image.width}}"
+                    layout="intrinsic">
+                </amp-img>
+            </div>
+            <div class="content text-center col-md-6 pt-md-0 pt-3"
+                 style="color: {{ self.text_color }}">
+                <div class="fs-2 mb-3">{{ self.heading }}</div>
+                <div class="fs-5 mb-3">{{ self.paragraph }}</div>
+                {% if self.button_link %}
+                <div>
+                    {% include_block self.button_link %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="right-image col-md-3 d-none d-md-block">
+                {% image self.right_image width-400 as right_image %}
+                <amp-img
+                    src="{{ right_image.url }}"
+                    alt="{{ right_image.alt }}"
+                    height="{{ right_image.height}}"
+                    width="{{ right_image.width}}"
+                    layout="intrinsic">
+                </amp-img>
+            </div>
+        </div>
+    </div>
+    {% if self.background_color %}
+    <div class="background-layer"
+         style="background-color:{{ self.background_color }};opacity:{{ self.background_opacity }}">
+    </div>
+    {% endif %}
+    {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+</section>
+{% endblock stream_block %}

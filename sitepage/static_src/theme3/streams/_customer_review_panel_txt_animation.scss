@@ -1,0 +1,24 @@
+@mixin customer_review_panel_txt_animation {
+  .comment {
+    background-color: $text-bright-color;
+  }
+  .comment > div{
+    height: 183px;
+  }
+
+  .photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+  }
+
+  @include media-breakpoint-down(sm){
+    .reviews {
+      height: 450px;
+      overflow: auto;
+    }
+    .comment {
+      height: auto;
+    }
+  }
+}

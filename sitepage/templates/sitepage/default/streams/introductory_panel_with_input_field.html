@@ -1,0 +1,95 @@
+{% load wagtailadmin_tags %}
+{% load wagtailimages_tags %}
+{% load bootstrap_icons %}
+{% load ConditionalClass %}
+{% load PageFullUrl %}
+{% load IframePolicy %}
+{% load static %}
+{% load mathfilters %}
+
+{% iframe_request_param 'postcode' as postcode %}
+
+{% if not postcode %}
+<section class="ipwif dark-background">
+    <div class="container pb-3">
+        <div class="content text-center py-5" style="color: {{ self.text_color }}">
+            {% if self.layout == 'one_column_central_content' %}
+            <div class="px-5">
+                <h1 class="my-5 mx-md-5 px-md-5 display-5">{{ self.heading }}</h1>
+                {% if self.paragraph %}
+                <p class="lead col-md-8 offset-md-2">{{ self.paragraph }}</p>
+                {% endif %}
+                <form method="GET" target="_top" action="{% iframe_request_action_url "postcode" %}" class="row justify-content-center">
+                    <div class="col-md-4">
+                        <input type="number" name="postcode" class="form-control h-100 mb-2">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="submit"  class="btn btn-lg btn-success w-100 mt-md-0 mt-2" value="{{ self.button_text }}"/>
+                    </div>
+                </form>
+                {% if self.additional_remark %}
+                <p class="small mt-3">{{ self.additional_remark }}</p>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% if self.background_image %}
+    <div class="bg-img background-layer">
+        {% image self.background_image original as orig_img %}
+        <amp-img
+            media="(min-width: 768px)"
+            class="abovemd"
+            src="{{ orig_img.url }}"
+            width="{{ orig_img.width|div:orig_img.height|mul:500|floatformat:"3u"}}"
+            height="{{ 500 }}"
+            layout="fixed">
+        </amp-img>
+        {% image self.background_image width-650 as sm_img %}
+        <amp-img
+            media="(max-width: 767px)"
+            class="belowmd"
+            src="{{ sm_img.url }}"
+            style="width: {{ orig_img.width }}px;"
+            layout="fill">
+        </amp-img>
+    </div>
+    {% endif %}
+    <div class="background-layer"
+        style="background-color: {{self.background_color}}; opacity: {{self.background_opacity}};">
+    </div>
+    {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+</section>
+{% else %}
+<section class="ipwif {% conditional_class "background_color" %}">
+    <div class="iframe">
+        <div class="container">
+            <amp-iframe
+                media="(min-width: 768px)"
+                width="16"
+                height="9"
+                sandbox="allow-scripts allow-same-origin"
+                layout="responsive"
+                frameborder="0"
+                src="{{ self.iframe_source }}"
+                >
+                <amp-img src="{% static "sitepage/images/placeholder.jpg" %}" layout="fill" placeholder>
+            </amp-iframe>
+        </div>
+        <amp-iframe
+            media="(max-width: 767px)"
+            width="3"
+            height="3.75"
+            sandbox="allow-scripts allow-same-origin"
+            layout="responsive"
+            frameborder="0"
+            src="{{ self.iframe_source }}"
+            >
+            <amp-img src="{% static "sitepage/images/placeholder.jpg" %}" layout="fill" placeholder>
+        </amp-iframe>
+        <div class="background-layer"
+            style="background-color: {{self.background_color}}; opacity: 0.88;">
+        </div>
+    </div>
+</section>
+{% endif %}

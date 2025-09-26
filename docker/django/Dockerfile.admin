@@ -1,0 +1,42 @@
+FROM python:3.8.13-buster
+
+WORKDIR /usr/src/app
+
+RUN apt-get update && apt-get upgrade -y \
+    && apt-get install lsb-release -y \
+    && apt-get install postgresql-client -y \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir torch==1.7.1+cpu -f https://download.pytorch.org/whl/torch_stable.html
+RUN pip install --no-cache-dir git+https://github.com/openai/CLIP.git
+
+RUN pip install --no-cache-dir spacy~=3.0.6 \
+  sentence-transformers~=2.2.2 \
+  pytextrank~=3.1.1 \
+  yake~=0.4.8 \
+  scikit-image~=0.19.2 \
+  newspaper3k~=0.2.8 \
+  Scrapy~=2.5.1 \
+  protobuf~=3.19.4
+
+RUN python -m spacy download nl_core_news_lg
+# Fix issue Spacy does not yet support Dutch
+COPY etc/spacy/lang/nl/syntax_iterators.py /usr/local/lib/python3.8/site-packages/spacy/lang/nl/
+COPY etc/spacy/lang/nl/__init__.py /usr/local/lib/python3.8/site-packages/spacy/lang/nl/__init__.py
+
+COPY shared-requirements.txt ./
+RUN pip install --no-cache-dir -r shared-requirements.txt
+
+RUN mkdir -p /var/backups
+RUN mkdir -p /var/logs
+
+RUN useradd -r -d /usr/src/app -s /sbin/nologin -g root -u 1001 myluser && groupadd -g 1001 myluser
+RUN chown myluser -R /var/logs
+USER 1001
+
+COPY etc/startapp.sh /run/
+CMD [ "bash", "/run/startapp.sh" ]
+
+# Notes:
+# RUN python download_bert_pretrained_model.py
+

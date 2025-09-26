@@ -1,0 +1,29 @@
+{% extends "sitepage/default/streams/wrapper_for_iframe_policy.html" %}
+
+{% load wagtailcore_tags %}
+{% load wagtailadmin_tags  %}
+{% load ConditionalClass  %}
+
+{% block stream_block %}
+<section class="qaawlb position-relative {% conditional_class "background_color" %}">
+  <div class="container">
+    <div class="py-5">
+      <h2 class="heading text-center mb-md-4 mb-2">{{ self.heading }}</h2>
+      <amp-accordion id="my-accordion" class="qa-list shadow-lg" disable-session-states>
+        {% for topic in self.topics %}
+          <section class="qa p-2">
+            <header class="question fw-bolder p-3">{{forloop.counter}}. {{ topic.question }} </header>
+            <div class="answer pb-1 ps-5 pe-3">{{ topic.answer }} </div>
+          </section>
+        {% endfor %}
+      </amp-accordion>
+      <div class="button-link mt-md-5 mt-4 d-flex justify-content-center">
+        {% if self.button_link %}
+            {% include_block self.button_link %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+</section>
+{% endblock stream_block %}

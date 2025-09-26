@@ -1,0 +1,77 @@
+/* .block_widget > .field-content{ */
+  /* background-color: white; */
+/* } */
+#body-list > div > div,
+#header-list > div > div,
+#footer-list > div > div{
+  padding: 0;
+  margin: 0 25px 83px 0;
+  background-color: white;
+  box-shadow: 23px 36px 26px -13px rgba(0,0,0,0.45);
+  -webkit-box-shadow: 23px 36px 26px -13px rgba(0,0,0,0.45);
+  -moz-box-shadow: 23px 36px 26px -13px rgba(0,0,0,0.45);
+}
+
+.tab-nav a {
+    padding: 0.6em 0.7em 2.0em;
+}
+
+.c-sf-container__block-container > .c-sf-add-button i {
+  font-size: 30px;
+  line-height: 37px;
+}
+
+.c-sf-container__block-container > .c-sf-add-button--visible {
+  height: 53px;
+  opacity: 0.99;
+}
+
+.c-sf-container__block-container .c-sf-block__header {
+  padding-top: 15px;
+  padding-bottom: 10px;
+}
+
+.c-sf-container__block-container .c-sf-block__header .c-sf-block__type{
+  color: #007d7e;
+  font-size: 17px;
+  font-weight: bolder;
+}
+
+.c-sf-container__block-container {
+  padding: 0 15px;
+}
+
+.dots-1 {
+  width: 47px;
+  aspect-ratio: 4;
+  background: radial-gradient(circle closest-side,#007D7E 90%,#0000) 0/calc(100%/3) 100% space;
+  clip-path: inset(0 100% 0 0);
+  animation: d1 1s steps(4) infinite;
+}
+@keyframes d1 {to{clip-path: inset(0 -34% 0 0)}}
+
+.button.close {
+    border: 1px solid white;
+}
+
+.button.close.button--icon {
+    background: white;
+    height: 40px;
+    position: absolute;
+    width: 3px;
+    overflow: visible;
+    right: 30px;
+    transform: rotate(-135deg);
+}
+
+.button.close.button--icon:after {
+    background: white;
+    content: "";
+    height: 3px;
+    left: -20px;
+    position: absolute;
+    top: 18px;
+    width: 40px;
+}
+
+.button.close.button--icon svg { display: none; }

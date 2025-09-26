@@ -1,0 +1,18 @@
+{% load bootstrap_icons %}
+
+<div class="col-md-4">
+    <div class="feature px-2 py-4 m-3 shadow rounded">
+        <div class="text-center mb-1 fs-3 fw-bold mb-2">{{self.title}}</div>
+        <div class="text-center mb-1 paragraph">{{self.paragraph}}</div>
+        <div class="text-center mb-1">
+            <a  class="btn btn-secondary mb-2" href="{{ self.link_url }}">
+                <span class="px-3 py-1 d-inline-block">
+                    <span class="fs-5 fw-bolder d-inline-block px-2 py-1">
+                        {{ self.link_text}}
+                        {% bootstrap_icons self.link_icon %}
+                    </span>
+                </span>
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,70 @@
+{% extends "sitepage/default/streams/wrapper_for_iframe_policy.html" %}
+
+{% load wagtailcore_tags %}
+{% load wagtailimages_tags %}
+{% load bootstrap_icons %}
+{% load mathfilters %}
+{% load ConditionalClass  %}
+
+{% block stream_block %}
+<section class="fpwialb position-relative {% conditional_class "background_color" %}">
+    <div class="container text-center p-5 z-index-lv1"
+        {% if self.text_color %}
+        style="color: {{ self.text_color }}"
+        {% endif %}
+        >
+        <div class="heading display-6">{{ self.heading }}</div>
+        <div class="features row px-5 py-1">
+            {% for f in self.features %}
+                <div class="col-md-4 feature text-center py-4">
+                    <div class="icon"
+                        {% if self.text_color %}
+                        style="border-color: {{ self.text_color }}"
+                        {% endif %}>
+                    {% bootstrap_icons f.icon%}
+                    </div>
+                    <div class="fs-4 mt-3">
+                        {{ f.title }}
+                    </div>
+                    <div class="mt-3">
+                        {{ f.paragraph }}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="button-link p-1 d-flex flex-wrap justify-content-center align-items-center">
+            {% if self.button_link %}
+                {% include_block self.button_link %}
+            {% endif %}
+        </div>
+    </div>
+    {% if self.background_image %}
+    <div class="bg-img background-layer">
+        {% image self.background_image original as orig_img %}
+        <amp-img
+            media="(min-width: 768px)"
+            class="abovemd"
+            src="{{ orig_img.url }}"
+            width="{{ orig_img.width|floatformat:"3u" }}"
+            height="{{ orig_img.height|floatformat:"3u" }}"
+            layout="responsive">
+        </amp-img>
+        {% image self.background_image width-650 as sm_img %}
+        <amp-img
+            media="(max-width: 767px)"
+            class="belowmd"
+            src="{{ sm_img.url }}"
+            width="{{ sm_img.width|div:sm_img.height|mul:1200|floatformat:"3u" }}"
+            height="1200"
+            layout="fixed">
+        </amp-img>
+    </div>
+    {% endif %}
+    {% if self.background_color %}
+    <div class="background-layer"
+        style="background-color: {{self.background_color}}; opacity: {{self.background_opacity}};">
+    </div>
+    {% endif %}
+    {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+</section>
+{% endblock stream_block %}

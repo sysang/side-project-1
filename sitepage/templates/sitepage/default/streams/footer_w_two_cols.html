@@ -1,0 +1,47 @@
+{% load wagtailcore_tags %}
+{% load wagtailadmin_tags  %}
+{% load wagtailimages_tags %}
+
+<footer class="footer_w_two_cols position-relative"
+        style="background-color:{{ self.primary_background_color }}">
+    {%if self.logo %}
+    <div class="container">
+        <div class="d-flex justify-content-center py-3">
+            <div class="logo my-1">
+                <a href="/">
+                    {% image self.logo width-200 as sm_img %}
+                    <amp-img
+                        src="{{ sm_img.url }}"
+                        alt="{{ sm_img.alt }}"
+                        width="{{ sm_img.width}}"
+                        height="{{ sm_img.height}}"
+                        layout="responsive">
+                    </amp-img>
+                </a>
+            </div>
+        </div>
+        {% endif %}
+        {% if self.slogan %}
+        <h4 class="text-center py-4 mb-0" style="color: {{ self.primary_text_color }}">{{ self.slogan }}</h4>
+        {% endif %}
+    </div>
+    <div style="background-color:{{ self.secondary_background_color }};">
+        <div class="container info p-md-4 p-1 d-flex justify-content-around flex-wrap">
+            <div>
+                {% for blk in self.left_column %}
+                <div class="info-item" style="color: {{ self.secondary_text_color }};">
+                    {% include_block blk %}
+                </div>
+                {% endfor %}
+            </div>
+            <div>
+                {% for blk in self.right_column %}
+                <div class="info-item" style="color: {{ self.secondary_text_color }};">
+                    {% include_block blk %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+</footer>

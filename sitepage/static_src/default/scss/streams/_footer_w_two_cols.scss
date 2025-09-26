@@ -1,0 +1,31 @@
+@mixin footer_w_two_cols {
+  .info {
+    color: $text-bright-color;
+  }
+
+  .logo {
+    width: 150px;
+  }
+
+  .info-item {
+    margin: 5px;
+    min-width: 335px;
+
+    a {
+      color: unset;
+    }
+  }
+
+  .icon {
+    margin-bottom: 1px;
+
+    svg {
+      width: 17px;
+      height: 17px;
+    }
+  }
+
+  .txt {
+    line-height: 25px;
+  }
+}

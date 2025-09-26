@@ -1,0 +1,23 @@
+{% load wagtailadmin_tags  %}
+{% load wagtailimages_tags %}
+
+<div class="animated_poster position-relative" id="animated_poster" >
+    <div class="heading position-absolute top-0 end-0 bottom-0 start-0 d-flex align-items-center text-center">
+        <div class="w-100"><h1 style="color: {{ self.text_color }}">{{ self.heading }}</h1></div>
+    </div>
+    <div class="background-layer-container">
+        {% image self.image original as orig_img %}
+        {% image self.image width-400 as sm_img %}
+        <amp-img
+            class="{{ self.animation }}"
+            src="{{ orig_img.url }}"
+            srcset="{{ sm_img.url }} 414w, {{ orig_img.url}}"
+            width="{{ orig_img.width}}"
+            height="{{ orig_img.height}}"
+            layout="responsive">
+        </amp-img>
+        <div class="background-layer"
+            style="background-color: {{self.background_color}}; opacity: {{self.background_opacity}};">
+        </div>
+    </div>
+</div>

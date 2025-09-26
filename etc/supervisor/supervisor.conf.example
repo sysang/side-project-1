@@ -1,0 +1,42 @@
+[unix_http_server]
+file = /tmp/myl/supervisor.sock
+chmod=0700
+chown= tiger:users
+username = tiger
+password = qwer1234
+
+[supervisord]
+logfile = /tmp/myl/supervisord.log
+logfile_maxbytes = 50MB
+logfile_backups=10
+loglevel = info
+pidfile = /tmp/myl/supervisord.pid
+nodaemon = false
+minfds = 1024
+minprocs = 200
+umask = 022
+user = tiger
+identifier = supervisor
+directory = /tmp/myl
+nocleanup = true
+childlogdir = /tmp/myl
+strip_ansi = false
+environment = KEY1="value1",KEY2="value2"
+
+[program:gunicorn]
+command=gunicorn -b 'unix:///tmp/myl/gunicorn.sock' -t 720 mylapi.wsgi:application
+directory=/home/tiger/workspace/mylapi
+user=tiger
+autostart=true
+autorestart=true
+redirect_stderr=true
+
+[supervisorctl]
+serverurl = unix:///tmp/myl/supervisor.sock
+username = tiger
+password = qwer1234
+prompt = mysupervisor
+
+[rpcinterface:supervisor]
+supervisor.rpcinterface_factory = supervisor.rpcinterface:make_main_rpcinterface
+

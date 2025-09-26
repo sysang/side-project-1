@@ -1,0 +1,69 @@
+{% load wagtailadmin_tags  %}
+{% load wagtailimages_tags %}
+{% load ConditionalClass  %}
+{% load CurrentUrl %}
+{% load bootstrap_icons %}
+{% load Theming %}
+{% load mathfilters %}
+
+<header class="header_w_logo_and_nav z-index-top">
+    <div class="fixed-top">
+        <div class="container z-index-lv1 position-relative">
+                <a class="logo py-md-3 py-2" href="/">
+		    {% if self.logo %}
+                    {% image self.logo width-200 as sm_img %}
+                    <amp-img
+                        src="{{sm_img.url}}"
+                        alt="{{ sm_img.alt }}"
+                        width="{{ sm_img.width|div:sm_img.height|mul:48|floatformat:"3u"}}"
+                        height="48"
+                        layout="fixed">
+                    </amp-img>
+		    {% endif %}
+                </a>
+                <div class="d-none d-md-block">
+                    <nav class="nav absolute-right">
+                        {% for item in self.nav %}
+                            <div class="nav-item d-flex align-items-center h-100" style="color: {{ self.text_color }};" >
+                                <a class="nav-link fw-bolder text-capitalize {% current_url item.url %}" href="{{ item.url }}">
+                                    {{ item.text }}
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </nav>
+                </div>
+                <div class="absolute-right d-block d-md-none">
+                    <div class="d-flex align-items-center h-100 px-3">
+                        <a on="tap:left-sidebar.toggle" class="trigger btn">
+                            {% bootstrap_icons 'grid-fill' %}
+                        </a>
+                    </div>
+                </div>
+        </div>
+        {% if self.background_color %}
+        <div class="background-layer"
+            style="background-color:{{ self.background_color }};">
+        </div>
+        {% else %}
+        <div class="background-layer regular-background"></div>
+        {% endif %}
+        {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+    </div>
+</header>
+<amp-sidebar id="left-sidebar" class="left-sidebar" layout="nodisplay" side="left">
+    <div style="position:relative;height:calc(100% - 54px)">
+        <div class="background-layer" style="bottom:-54px;"></div>
+        <ul class="nav flex-column p-3 z-index-lv1">
+            <li class="text-end">
+                <a on="tap:left-sidebar.close" class="nav-link">
+                    {% bootstrap_icons 'x-lg' %}
+                </a>
+            </li>
+            {% for item in self.nav %}
+                <li class="text-end">
+                    <a class="nav-link fs-4 text-capitalize {% current_url item.url %}" href="{{ item.url }}">{{ item.text }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</amp-sidebar>

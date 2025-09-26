@@ -1,0 +1,35 @@
+{% load static %}
+{% load bootstrap_icons %}
+
+<amp-lightbox id="{{ self.lightBoxId }}" class="iframe_content_popup z-index-top backlight" layout="nodisplay">
+    <div class="close-btn">
+        <button on="{{ self.closeLightBoxOnTap }}" class="nav-link background-transparent">
+            {% bootstrap_icons 'x-lg' %}
+        </button>
+    </div>
+    <div class="lightbox">
+        <amp-iframe
+            media="(min-width: 768px)"
+            width="16"
+            height="10"
+            sandbox="allow-scripts allow-same-origin"
+            layout="responsive"
+            frameborder="0"
+            src="{{ self.iframe_source }}"
+            >
+            <amp-img src="{% static "sitepage/images/placeholder.jpg" %}" layout="fill" placeholder>
+        </amp-iframe>
+        <amp-iframe
+            media="(max-width: 767px)"
+            width="3"
+            height="3.75"
+            sandbox="allow-scripts allow-same-origin"
+            layout="responsive"
+            frameborder="0"
+            src="{{ self.iframe_source }}"
+            >
+            <amp-img src="{% static "sitepage/images/placeholder.jpg" %}" layout="fill" placeholder>
+        </amp-iframe>
+    </div>
+</amp-lightbox>
+

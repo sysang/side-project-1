@@ -1,0 +1,33 @@
+@import "variables";
+@import "../default/main";
+
+@import "../bootstrap/scss/pagination";
+
+.blog-page .animated_poster {
+    height: 37vh;
+}
+
+.blog_section {
+  position: relative;
+  background-color: $regular-background;
+}
+
+.article {
+  height: 545px;
+
+  h4, h3 {
+    max-height: 52px;
+    overflow-y: clip;
+  }
+  .paragraphs {
+    max-height: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@include media-breakpoint-down(sm){
+  .blog_section {
+    background-color: $regular-background;
+  }
+}

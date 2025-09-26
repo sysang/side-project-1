@@ -1,0 +1,64 @@
+{% extends "sitepage/default/streams/wrapper_for_iframe_policy.html" %}
+
+{% load wagtailcore_tags %}
+{% load wagtailadmin_tags %}
+{% load wagtailimages_tags %}
+{% load bootstrap_icons %}
+{% load ConditionalClass  %}
+{% load mathfilters %}
+
+
+{% block stream_block %}
+<section
+    class="ipwlb_style3 {% conditional_class "background_color" %}"
+    id="intro_panel_w_link_btn_style3">
+    <div class="container py-md-3 py-5 z-index-lv1">
+        <div class="content mx-md-5 pt-md-5">
+            <div style="color: {{ self.text_color }}" class="mx-md-5 mx-3">
+                <h1 class="mb-md-5 mb-4">
+                    <span class="d-none d-sm-block fs-1 fw-bold">
+                        {{ self.heading }}
+                    </span>
+                    <span class="d-block d-sm-none fs-2 fw-bold">
+                        <span class="fw-bolder">
+                            {{ self.heading }}
+                        </span>
+                    </span>
+                </h1>
+                {% if self.paragraph %}
+                <div class="lead">{{ self.paragraph }}</div>
+                {% endif %}
+                {% if self.button_link %}
+                <div class="mt-md-4 mt-2 mb-1">
+                    {% include_block self.button_link %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% if self.background_image %}
+    <div class="bg-img background-layer">
+        {% image self.background_image original as orig_img %}
+        <amp-img
+            media="(min-width: 768px)"
+            class="abovemd"
+            src="{{ orig_img.url }}"
+            width="{{ orig_img.width|div:orig_img.height|mul:500|floatformat:"3u"}}"
+            height="{{ 500 }}"
+            layout="fixed">
+        </amp-img>
+        <amp-img
+            media="(max-width: 767px)"
+            class="belowmd"
+            src="{{ orig_img.url }}"
+            style="width: {{ orig_img.width }}px;"
+            layout="fill">
+        </amp-img>
+    </div>
+    {% endif %}
+    <div class="background-layer"
+        style="background-color: {{self.background_color}}; opacity: {{self.background_opacity}};">
+    </div>
+    {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+</section>
+{% endblock stream_block %}

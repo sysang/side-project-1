@@ -1,0 +1,69 @@
+{% extends "wagtailadmin/base.html" %}
+{% load i18n wagtailadmin_tags %}
+
+{% block titletag %}{{ view.get_meta_title }}{% endblock %}
+
+{% block extra_css %}
+    {{ block.super }}
+    {{ view.media.css }}
+    <link rel="stylesheet" href="{% versioned_static 'wagtailmodeladmin/css/breadcrumbs_page.css' %}" type="text/css"/>
+{% endblock %}
+
+{% block extra_js %}
+    {{ block.super }}
+    {{ view.media.js }}
+{% endblock %}
+
+{% block content %}
+
+    {% block header %}
+        {% trans "Article" as doc_str %}
+        {% include "wagtailadmin/shared/header.html" with title=doc_str icon="doc-full" %}
+    {% endblock %}
+
+    <div>
+
+        {% block content_main %}
+            <div class="nice-padding">
+
+                <p class="back"><a href="{{ view.index_url }}" class="icon icon-arrow-left">{% blocktrans with view.verbose_name as model_name %}Back to {{ model_name }} list{% endblocktrans %}</a></p>
+
+                {% block fields_output %}
+                    {% if fields %}
+                        <div class="listing">
+                                <ul class="fields">
+                                    {% for field in fields %}
+                                        <li class="">
+                                            <div class="field tag_field admin_tag_widget ">
+                                                <label >{{ field.label|capfirst }}</label>
+                                                <div class="field-content">
+                                                    <div class="tagit">
+                                                            {% autoescape off %}
+                                                                <p> {{ field.value}} </h3>
+                                                            {% endautoescape %}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                        </div>
+                    {% endif %}
+                {% endblock %}
+            </div>
+        {% endblock %}
+
+    </div>
+
+    {% block footer %}
+        {% if buttons %}
+            <footer>
+                <div class="button-group">
+                    {% for button in buttons %}
+                        {% include "modeladmin/includes/button.html" %}
+                    {% endfor %}
+                </div>
+            </footer>
+        {% endif %}
+    {% endblock %}
+{% endblock %}

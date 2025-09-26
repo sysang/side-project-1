@@ -1,0 +1,118 @@
+{% extends "sitepage/default/streams/wrapper_for_iframe_policy.html" %}
+
+{% load wagtailcore_tags %}
+{% load wagtailadmin_tags %}
+{% load wagtailimages_tags %}
+{% load bootstrap_icons %}
+{% load ConditionalClass  %}
+{% load mathfilters %}
+{% load Utilities  %}
+
+
+{% block stream_block %}
+
+{% if not self.heading and not self.paragraph and not self.background_image %}
+    {% assign_variable "blank-panel" as blank_panel_class %}
+{% else %}
+    {% assign_variable "" as blank_panel_class %}
+{% endif %}
+
+<section
+    class="ipwlb {% conditional_class "background_color" %}"
+    id="intro_panel_w_link_btn">
+    {% if self.layout == 'one_column_central_content' %}
+    <div class="container l-column {{ blank_panel_class }} py-md-3 py-5 z-index-lv1">
+        <div class="content text-center pb-md-5">
+            <div style="color: {{ self.text_color }}">
+                <h1 class="mt-5">
+                    <span class="d-none d-sm-block display-4">
+                        {{ self.heading }}
+                    </span>
+                    <span class="d-block d-sm-none display-5">
+                        <span class="fw-bolder">
+                            {{ self.heading }}
+                        </span>
+                    </span>
+                </h1>
+                {% if self.paragraph %}
+                <div class="lead col-md-8 offset-md-2">{{ self.paragraph }}</div>
+                {% endif %}
+                {% if self.button_link.text or self.button_link.url or self.button_link.action_binding %}
+                <div class="mt-md-5 mt-4 mb-1 mx-5">
+                    {% include_block self.button_link %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% elif self.layout == 'one_column_left_content' %}
+    <div class="container l-column {{ blank_panel_class}} py-5 z-index-lv1">
+        <div class="content pt-5">
+            <div style="color: {{ self.text_color }}">
+                <h1 class="">
+                    <span class="d-none d-sm-block display-4">
+                        {{ self.heading }}
+                    </span>
+                    <span class="d-block d-sm-none display-5">
+                        <span class="fw-bolder">
+                            {{ self.heading }}
+                        </span>
+                    </span>
+                </h1>
+                {% if self.paragraph %}
+                <div class="lead pt-md-3">{{ self.paragraph }}</div>
+                {% endif %}
+                {% if self.button_link.text or self.button_link.url or self.button_link.action_binding %}
+                <div class="mt-3">
+                    {% include_block self.button_link %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% elif self.layout == 'one_row_central_content' %}
+    <div class="to-isolate-containter-class">
+        <div class="container py-5 z-index-lv1">
+            <div class="content text-center" style="color:{{ self.text_color }}">
+                <div class="row pt-2">
+                    <div class="col-md-6">
+                        <h4 class="mt-md-4">{{ self.heading }}</h4>
+                        {% if self.paragraph %}
+                        <p class="lead col-md-8 offset-md-2">{{ self.paragraph }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        {% include_block self.button_link %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div>
+    </div>
+    {% endif %}
+    {% if self.background_image and self.layout != 'one_row_central_content' %}
+    <div class="bg-img background-layer">
+        {% image self.background_image original as orig_img %}
+        <amp-img
+            media="(min-width: 768px)"
+            class="abovemd"
+            src="{{ orig_img.url }}"
+            width="{{ orig_img.width|div:orig_img.height|mul:500|floatformat:"3u"}}"
+            height="{{ 500 }}"
+            layout="fixed">
+        </amp-img>
+        <amp-img
+            media="(max-width: 767px)"
+            class="belowmd"
+            src="{{ orig_img.url }}"
+            style="width: {{ orig_img.width }}px;"
+            layout="fill">
+        </amp-img>
+    </div>
+    {% endif %}
+    <div class="background-layer"
+        style="background-color: {{self.background_color}}; opacity: {{self.background_opacity}};">
+    </div>
+    {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+</section>
+{% endblock stream_block %}

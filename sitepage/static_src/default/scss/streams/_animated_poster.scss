@@ -1,0 +1,62 @@
+@mixin animated_poster {
+  position: relative;
+  height: 33vh;
+  overflow-y: visible;
+
+  .heading {
+    z-index: 2;
+  }
+
+  .background-layer-container {
+    position: relative;
+    top: 0;
+    height: 44vh;
+    overflow: hidden;
+  }
+
+  amp-img {
+    position: relative;
+  }
+
+  amp-img.vertical_moving {
+    top: 0;
+    animation: movingupdown 39s linear 5;
+  }
+
+  @include media-breakpoint-down(sm){
+    height: 21vh;
+
+    .background-layer-container {
+      height: 100%;
+    }
+
+    amp-img.vertical_moving {
+      animation: movingupdown_sm 33s linear 5;
+    }
+  }
+
+}
+
+@keyframes movingupdown {
+  0% {
+    transform: translateY(0)
+  }
+  50% {
+    transform: translateY(calc(-100% + 44vh))
+  }
+  100% {
+    transform: translateY(0)
+  }
+}
+
+@keyframes movingupdown_sm {
+  0% {
+    transform: translateY(0)
+  }
+  50% {
+    transform: translateY(calc(-100% + 21vh))
+  }
+  100% {
+    transform: translateY(0)
+  }
+}

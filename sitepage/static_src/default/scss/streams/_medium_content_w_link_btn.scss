@@ -1,0 +1,27 @@
+@mixin improve-rich-text {
+  p, ul {
+    margin-bottom: 15px;
+  }
+
+  li {
+    list-style-type: disclosure-closed;
+  }
+}
+
+@mixin medium_content_w_link_btn {
+  position: relative;
+
+  .content {
+    position: relative;
+    z-index: 99;
+    @include improve-rich-text;
+
+    b {
+      font-weight: 700;
+    }
+  }
+
+  &.background_color_none.even{
+    background-color: $gray-background;
+  }
+}

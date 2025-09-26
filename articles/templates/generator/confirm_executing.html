@@ -1,0 +1,16 @@
+{% extends "wagtailadmin/base.html" %}
+{% load wagtailadmin_tags i18n %}
+{% block titletag %}{% blocktrans with generator_id=generator.id %}Executing generator {{ generator_id }}{% endblocktrans %}{% endblock %}
+{% block content %}
+    {% trans "Execute generating content" as message %}
+    {% include "wagtailadmin/shared/header.html" with title=message icon="plus-inverse" %}
+
+    <div class="nice-padding">
+        <p>{% trans "Are you sure you want to execute generator?" %}</p>
+        <form action="{% url 'articles:execute_generating_content' generator.id %}" method="POST">
+            {% csrf_token %}
+            <input type="submit" value='{% trans "Yes, confirm" %}' class="button" />
+            <a href="{{ index_url }}" class="button button-secondary">{% trans "No, don't import" %}</a>
+        </form>
+    </div>
+{% endblock %}

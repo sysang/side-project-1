@@ -1,0 +1,19 @@
+@use 'medium_content_w_link_btn';
+
+@mixin medium_content_w_aside_images_and_link_btn {
+  position: relative;
+
+  .content {
+    position: relative;
+    z-index: 99;
+    @include medium_content_w_link_btn.improve-rich-text;
+
+    b {
+      font-weight: 700;
+    }
+  }
+
+  .left-image, .right-image {
+    z-index: 99;
+  }
+}

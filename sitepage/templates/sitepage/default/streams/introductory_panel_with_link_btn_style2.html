@@ -1,0 +1,69 @@
+{% extends "sitepage/default/streams/wrapper_for_iframe_policy.html" %}
+
+{% load wagtailcore_tags %}
+{% load wagtailadmin_tags %}
+{% load wagtailimages_tags %}
+{% load bootstrap_icons %}
+{% load ConditionalClass  %}
+{% load mathfilters %}
+
+{% block stream_block %}
+<section id="intro_panel_w_trigger_btn" class="ipwlb_style2 position-relative gray-background  {% conditional_class "background_color" %}" >
+    <div class="container py-md-4 py-5 z-index-lv1">
+            <div class="content text-center">
+                <div style="color: {{ self.text_color }}">
+                    <h1 class="mb-4">
+                        <span class="d-none d-sm-block display-4">
+                            <span class="fw-bold">
+                                {{ self.heading }}
+                            </span>
+                        </span>
+                        <span class="d-block d-sm-none display-1">
+                            <span class="fw-bolder">
+                                <span class="fw-bold">
+                                    {{ self.heading }}
+                                </span>
+                            </span>
+                        </span>
+                    </h1>
+                    <hr/>
+                    {% if self.paragraph %}
+                    <div class="lead mt-4">{{ self.paragraph }}</div>
+                    {% endif %}
+                    {% if self.button_link %}
+                    <div class="text-center mt-5 py-1">
+                        {% include_block self.button_link %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% if self.background_image %}
+    <div class="bg-img background-layer">
+        {% image self.background_image original as orig_img %}
+        <amp-img
+            media="(min-width: 768px)"
+            class="abovemd position-relative"
+            src="{{ orig_img.url }}"
+            width="{{ orig_img.width|div:orig_img.height|mul:500|floatformat:"3u"}}"
+            height="{{ 400 }}"
+            layout="fixed">
+        </amp-img>
+        {% image self.background_image width-650 as sm_img %}
+        <amp-img
+            media="(max-width: 767px)"
+            class="belowmd"
+            src="{{ sm_img.url }}"
+            width="{{ sm_img.width|div:sm_img.height|mul:573|floatformat:"3u" }}"
+            style="width: {{ orig_img.width }}px;"
+            layout="fill">
+        </amp-img>
+    </div>
+    {% endif %}
+    <div class="background-layer"
+        style="background-color: {{self.background_color}}; opacity: {{self.background_opacity}};">
+    </div>
+    {% include "./inc/block_info.html" with block_label=block_label is_preview=is_preview %}
+</section>
+{% endblock stream_block %}

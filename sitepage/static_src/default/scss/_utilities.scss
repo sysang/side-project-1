@@ -1,0 +1,91 @@
+.regular-background {
+  background-color: $regular-background;
+}
+
+.gray-background {
+  background-color: $gray-background;
+}
+
+.highlight-background {
+  background-color: $highlight-background;
+}
+
+.highlight-background2 {
+  background-color: $highlight-background2;
+}
+
+.highlight-background3 {
+  background-color: $highlight-background3;
+}
+
+.dark-background {
+  background-color: $dark-background;
+}
+
+.light-gray-border-bottom {
+  border-bottom: 1px solid #ddd;
+}
+
+.background-layer{
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.backlight {
+  background-color: rgba(0, 0, 0, 0.70)
+}
+
+.background-transparent {
+  background: none;
+  border: none;
+}
+
+.text-regular-color {
+  color: $text-regular-color;
+}
+
+.position-relative {
+  position: relative;
+}
+
+.absolute-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: fit-content;
+}
+
+.z-index-lv1 {
+  position: relative;
+  z-index: 2;
+}
+
+.z-index-lv2 {
+  position: relative;
+  z-index: 3;
+}
+
+.z-index-top {
+  position: relative;
+  z-index: 99999;
+}
+
+@keyframes movingright {
+  0% {
+    transform: translateX(0)
+  }
+  50% {
+    transform: translateX(calc(-100% + 576px))
+  }
+  100% {
+    transform: translateX(0)
+  }
+}
+

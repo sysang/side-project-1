@@ -1,0 +1,6 @@
+
+server {
+    listen 80;
+    server_name schuindak-isoleren.nl;
+    include conf.d/location_proxy_pass.conf;
+}

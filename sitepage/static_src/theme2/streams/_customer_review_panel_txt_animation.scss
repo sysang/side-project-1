@@ -1,0 +1,39 @@
+@mixin customer_review_panel_txt_animation {
+  .heading {
+    b {
+      font-weight: 700;
+    }
+  }
+
+  .score {
+    span {
+      margin-right: 5px;
+    }
+
+    svg {
+      width: 13px;
+      height: 13px;
+    }
+  }
+
+  .reviews {
+    overflow: hidden;
+  }
+
+  .review {
+    width: 31%;
+    height: 401px;
+  }
+
+  .comment {
+    height: 260px;
+    overflow-y: auto;
+    white-space: normal;
+  }
+
+  @include media-breakpoint-down(sm){
+    .review {
+      width: 81%;
+    }
+  }
+}

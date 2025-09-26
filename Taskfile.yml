@@ -1,0 +1,23 @@
+version: '3'
+
+tasks:
+  api_generate:
+    cmds:
+      - docker exec -it mylapi-mylapi_admin-1 bash -c 'supervisorctl -c supervisor.dev.conf restart gunicorn'
+      - xh get admin.cmsdemo.sysang/KmYBqSeso0Upz0b5/api/askgpt/ cookie:sessionid=4ujwk3mpjk984azsbo233pl996njtdqy
+
+  migrate_testdb:
+      - >
+        docker exec mylapi-mylapi_admin-1 bash
+        -c 'pytest --disable-warnings --capture=no --reuse-db --no-migrations tests/migrate_testdb.py'
+
+  pytest:
+      - >
+        docker exec mylapi-mylapi_admin-1 bash
+        -c 'pytest --disable-warnings --capture=no --reuse-db --no-migrations tests/sitepage/models/test_sitepage.py'
+
+  render_sitepage:
+      - >
+        docker exec mylapi-mylapi_admin-1 bash
+        -c 'python manage.py shell --command="from sitepage.models import SitePage; sp = SitePage.objects.get(pk=26); sp.render_gpt_generated_content();"'
+

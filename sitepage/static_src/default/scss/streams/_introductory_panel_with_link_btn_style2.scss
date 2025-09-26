@@ -1,0 +1,50 @@
+@mixin introductory_panel_with_link_btn_style2 {
+  > .container {
+    display: flex;
+    height: 400px;
+    align-items: center;
+  }
+
+  .bg-img {
+    amp-img.abovemd {
+      position: relative;
+      left: 50%;
+      transform: translate(-50%, 0);
+      transition-property: all;
+      transition-delay: 0s;
+      transition-duration: 0.8s;
+      transition-timing-function: ease-out;
+    }
+
+    amp-img.belowmd {
+      right: auto;
+      animation: movingright 33s ease 5;
+    }
+  }
+
+  .content {
+    position: relative;
+    width: 100%;
+    z-index: 3;
+    color: var(--textbrightcolor);
+
+    b {
+      font-weight: 700;
+    }
+  }
+
+  &.background_color_none {
+    background-color: var(--darkbackground);
+  }
+
+  @include media-breakpoint-down(sm){
+    > .container{
+      display: block;
+      height: auto;
+    }
+  }
+}
+
+.ipwtb:hover .bg-img amp-img {
+    transform: scale(1.03) rotate(1deg);
+}

@@ -1,0 +1,17 @@
+upstream app_server {
+    # for UNIX domain socket setups
+    # server unix:/tmp/myl/gunicorn.sock fail_timeout=0;
+
+    # https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/
+    # least_conn;
+
+    # fail_timeout=0 means we always retry an upstream even if it failed
+    # to return a good HTTP response
+    server ${APP1_HOST} fail_timeout=0;
+    server ${APP2_HOST} fail_timeout=0;
+    server ${APP3_HOST} fail_timeout=0;
+}
+
+upstream admin_server {
+    server ${ADMIN_HOST} fail_timeout=0;
+}
